@@ -639,6 +639,10 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get('Transfer-Encoding') or not 0<=size<=2*1024*1024:raise ValueError('Request exceeds local interface limits.')
             try:body=json.loads(self.rfile.read(size))
             except json.JSONDecodeError:raise ValueError('The request could not be read. Refresh the page and try again.') from None
+            if path=='/api/auto-research':
+                _keys(body,{'question'})
+                from .auto_research import research
+                return self._reply(200,research(body['question']))
             if path=='/api/document-search':
                 _keys(body,{'case_id','query'},{'mode'})
                 return self._reply(200,self.server.workspace.documents(body['case_id']).search(body['query'],body.get('mode','phrase')))

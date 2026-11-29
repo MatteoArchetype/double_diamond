@@ -126,3 +126,17 @@ Use the same Python environment to install the test requirements and run the sui
 ## Licence
 
 Copyright (c) 2026 Matteo. All rights reserved. The source is visible for reference only; see [LICENSE](LICENSE).
+
+## Research a question for you
+
+On the home screen, type a question and press **Research it**. The app searches published research (OpenAlex) and pulls exact quotes from the abstracts for you to keep or drop. Every quote is checked word for word against its source.
+
+For a summary and themes, set an OpenAI-compatible key before starting the app:
+
+```
+export DD_AI_API_KEY=...            # required for AI summaries
+export DD_AI_BASE_URL=https://api.openai.com/v1   # optional
+export DD_AI_MODEL=gpt-4.1-mini     # optional
+```
+
+Without a key it still works, using the opening sentence of each abstract.
